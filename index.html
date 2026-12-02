@@ -3,253 +3,655 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1분 곱셈 챌린지 | Pastel Pixel Edition</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
+  <title>IllustScope — 일러스트 시각적 임팩트 &amp; DTM · 시선 집중도 분석기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="pixel-bg-decor" aria-hidden="true"></div>
-
   <div class="app-shell">
+    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
-        <span class="brand-badge" aria-hidden="true">
-          <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges">
-            <rect x="3" y="3" width="2" height="2" fill="#ffffff" />
-            <rect x="11" y="3" width="2" height="2" fill="#ffffff" />
-            <rect x="5" y="5" width="2" height="2" fill="#ffffff" />
-            <rect x="9" y="5" width="2" height="2" fill="#ffffff" />
-            <rect x="7" y="7" width="2" height="2" fill="#fff3b8" />
-            <rect x="5" y="9" width="2" height="2" fill="#ffffff" />
-            <rect x="9" y="9" width="2" height="2" fill="#ffffff" />
-            <rect x="3" y="11" width="2" height="2" fill="#ffffff" />
-            <rect x="11" y="11" width="2" height="2" fill="#ffffff" />
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <circle cx="9.5" cy="9.5" r="2.5" />
+            <path d="M21 15l-4.5-4.5a2 2 0 0 0-2.83 0L6 18" />
           </svg>
-        </span>
-        <div>
-          <h1>1분 곱셈 챌린지</h1>
-          <p class="subtitle">♥ 60초 동안 몇 문제를 풀 수 있을까요? ♥</p>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">IllustScope</span>
+          <span class="brand-subtitle">픽셀 기반 일러스트 시각적 임팩트 · DTM · 시선 집중도 분석</span>
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <button id="soundToggle" class="icon-btn" type="button" aria-pressed="true" title="효과음 켜기/끄기">
-          <span class="sound-icon" id="soundIcon">♪ ON</span>
-          <span class="btn-label">효과음</span>
+      <div class="topbar-actions" id="workspaceActions" hidden>
+        <div class="file-pill" id="fileMetaPill">
+          <span class="file-pill-name" id="pillFileName">-</span>
+          <span class="file-pill-sep">·</span>
+          <span class="file-pill-meta" id="pillFileMeta">-</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="replaceImageBtn">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/></svg>
+          이미지 교체
+        </button>
+        <button type="button" class="btn btn-secondary" id="pasteHeaderBtn" title="클립보드 이미지 붙여넣기 (Ctrl+V)">
+          붙여넣기 (Ctrl+V)
+        </button>
+        <button type="button" class="btn btn-danger-ghost" id="deleteImageBtn">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          이미지 삭제
+        </button>
+        <button type="button" class="btn btn-primary" id="headerAnalyzeBtn">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+          <span id="headerAnalyzeLabel">분석 시작</span>
         </button>
       </div>
     </header>
 
-    <main class="stage">
-      <!-- Start / Setup Screen -->
-      <section id="startScreen" class="card screen active" aria-labelledby="setupTitle">
-        <div class="window-bar" aria-hidden="true">
-          <span class="window-title">★ STAGE SELECT ★</span>
-          <span class="window-dots">
-            <span class="dot-pixel"></span>
-            <span class="dot-pixel"></span>
-            <span class="dot-pixel"></span>
-          </span>
-        </div>
+    <!-- Hidden File Input -->
+    <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden />
 
-        <div class="card-body">
-          <div class="card-header">
-            <h2 id="setupTitle">도전 난이도 선택</h2>
-            <p class="muted">난이도를 고르고 START 버튼을 누르세요!</p>
-          </div>
+    <!-- Global Error Banner -->
+    <div class="toast-banner" id="errorBanner" role="alert" hidden>
+      <span id="errorBannerMsg"></span>
+      <button type="button" class="toast-close" id="closeErrorBtn" aria-label="닫기">&times;</button>
+    </div>
 
-          <div class="difficulty-grid" role="radiogroup" aria-label="난이도 선택">
-            <button type="button" class="diff-card selected" data-diff="easy" role="radio" aria-checked="true">
-              <span class="diff-tag">LV.1 기본</span>
-              <strong>구구단 (1자리 × 1자리)</strong>
-              <span class="diff-range">2~9 × 2~9</span>
-              <span class="diff-best">BEST: <em data-best="easy">0</em>문제</span>
-            </button>
+    <!-- SCREEN 1: Upload Guidance View (Shown before image upload) -->
+    <main class="upload-screen" id="uploadScreen">
+      <section class="upload-hero">
+        <div class="upload-badge">PIXEL-VERIFIED ILLUSTRATION ANALYZER</div>
+        <h1>일러스트의 <span class="gradient-text">시각적 임팩트</span>와<br />구도·시선·색채를 한눈에 분석하세요</h1>
+        <p class="upload-lead">
+          업로드한 이미지의 실제 RGB/HSV 픽셀 데이터, 에지 기울기, 다중 스케일 주변 대비를 실시간으로 연산하여
+          <strong>시각적 임팩트 점수</strong>, <strong>DTM 영역 특성 맵</strong>, <strong>시선 집중도 히트맵</strong>을 제공합니다.
+        </p>
 
-            <button type="button" class="diff-card" data-diff="medium" role="radio" aria-checked="false">
-              <span class="diff-tag">LV.2 중급</span>
-              <strong>두 자리 × 한 자리</strong>
-              <span class="diff-range">11~29 × 2~9</span>
-              <span class="diff-best">BEST: <em data-best="medium">0</em>문제</span>
-            </button>
-
-            <button type="button" class="diff-card" data-diff="hard" role="radio" aria-checked="false">
-              <span class="diff-tag">LV.3 고급</span>
-              <strong>암산 마스터</strong>
-              <span class="diff-range">12~99 × 2~19</span>
-              <span class="diff-best">BEST: <em data-best="hard">0</em>문제</span>
-            </button>
-          </div>
-
-          <div class="options-row">
-            <label class="toggle-option">
-              <input type="checkbox" id="autoSubmitToggle" checked />
-              <span class="toggle-slider" aria-hidden="true"></span>
-              <span class="toggle-text">
-                <strong>정답 즉시 자동 채점</strong>
-                <small>정답 숫자를 입력하면 Enter 없이 바로 다음 문제로 넘어갑니다.</small>
-              </span>
-            </label>
-          </div>
-
-          <div class="start-actions">
-            <button id="startBtn" class="primary-btn" type="button">
-              <span>▶ 1분 도전 시작</span>
-              <kbd>Enter</kbd>
-            </button>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="일러스트 이미지 업로드 영역">
+          <div class="dropzone-inner">
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M24 32V14m0 0l-7 7m7-7l7 7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 34.5A8.5 8.5 0 0113.2 17.6a11 11 0 0121.3-2.1A7.5 7.5 0 0136 30.5" stroke-linecap="round" />
+                <rect x="8" y="34" width="32" height="6" rx="3" opacity="0.35" />
+              </svg>
+            </div>
+            <h2>일러스트 이미지를 여기에 드래그 앤 드롭하세요</h2>
+            <p>파일 선택, 드래그 앤 드롭 또는 <kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">V</kbd> 클립보드 붙여넣기를 지원합니다</p>
+            <div class="dropzone-actions">
+              <span class="btn btn-primary">파일 선택하기</span>
+              <button type="button" class="btn btn-secondary" id="pasteUploadBtn">클립보드 붙여넣기</button>
+            </div>
+            <div class="format-chips">
+              <span class="chip">PNG</span>
+              <span class="chip">JPG</span>
+              <span class="chip">JPEG</span>
+              <span class="chip">WEBP</span>
+            </div>
+            <p class="privacy-note">모든 픽셀 연산은 브라우저 내부에서만 실행되며 이미지가 외부 서버로 전송되지 않습니다.</p>
           </div>
         </div>
-      </section>
 
-      <!-- Active Game Screen -->
-      <section id="gameScreen" class="card screen" aria-live="polite" hidden>
-        <div class="window-bar" aria-hidden="true">
-          <span class="window-title">♥ TIME ATTACK · 60s ♥</span>
-          <span class="window-dots">
-            <span class="dot-pixel"></span>
-            <span class="dot-pixel"></span>
-            <span class="dot-pixel"></span>
-          </span>
-        </div>
-
-        <div class="card-body">
-          <div class="hud">
-            <div class="hud-stat timer-stat">
-              <span class="hud-label">TIME</span>
-              <span id="timerValue" class="hud-value">60.0<small>초</small></span>
-            </div>
-
-            <div class="hud-stat score-stat">
-              <span class="hud-label">SOLVED</span>
-              <span id="scoreValue" class="hud-value">0</span>
-            </div>
-
-            <div class="hud-stat streak-stat">
-              <span class="hud-label">COMBO</span>
-              <span id="streakValue" class="hud-value">0</span>
-            </div>
-          </div>
-
-          <div class="progress-track" aria-hidden="true">
-            <div id="timerBar" class="progress-fill"></div>
-          </div>
-
-          <div class="problem-area">
-            <div class="problem-meta">
-              <span id="currentDiffLabel" class="pill">구구단</span>
-              <button id="quitBtn" class="text-btn" type="button">[X] 중단하기</button>
-            </div>
-
-            <div id="problemCard" class="problem-box">
-              <div class="equation" aria-label="곱셈 문제">
-                <span id="factorA">7</span>
-                <span class="operator">×</span>
-                <span id="factorB">8</span>
-                <span class="equals">=</span>
-              </div>
-
-              <form id="answerForm" class="answer-form" autocomplete="off">
-                <input
-                  id="answerInput"
-                  type="text"
-                  inputmode="numeric"
-                  pattern="[0-9]*"
-                  placeholder="?"
-                  aria-label="정답 입력"
-                  maxlength="5"
-                />
-                <div id="feedbackBadge" class="feedback-badge" aria-hidden="true"></div>
-              </form>
-            </div>
-
-            <div class="control-hints">
-              <button id="submitBtn" class="secondary-btn" type="button">확인 <kbd>Enter</kbd></button>
-              <button id="skipBtn" class="ghost-btn" type="button">패스 <kbd>Space</kbd></button>
-            </div>
-          </div>
-
-          <!-- Touch-friendly Pixel Numpad -->
-          <div class="numpad" aria-label="숫자 키패드">
-            <button type="button" class="num-key" data-key="1">1</button>
-            <button type="button" class="num-key" data-key="2">2</button>
-            <button type="button" class="num-key" data-key="3">3</button>
-            <button type="button" class="num-key" data-key="4">4</button>
-            <button type="button" class="num-key" data-key="5">5</button>
-            <button type="button" class="num-key" data-key="6">6</button>
-            <button type="button" class="num-key" data-key="7">7</button>
-            <button type="button" class="num-key" data-key="8">8</button>
-            <button type="button" class="num-key" data-key="9">9</button>
-            <button type="button" class="num-key action-key" data-action="backspace" aria-label="지우기">←</button>
-            <button type="button" class="num-key" data-key="0">0</button>
-            <button type="button" class="num-key action-key enter-key" data-action="submit">OK</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Result Summary Screen -->
-      <section id="resultScreen" class="card screen" hidden>
-        <div class="window-bar" aria-hidden="true">
-          <span class="window-title">★ RESULT REPORT ★</span>
-          <span class="window-dots">
-            <span class="dot-pixel"></span>
-            <span class="dot-pixel"></span>
-            <span class="dot-pixel"></span>
-          </span>
-        </div>
-
-        <div class="card-body">
-          <div class="result-hero">
-            <div id="newRecordBadge" class="record-badge" hidden>★ NEW RECORD! ★</div>
-            <p class="result-subtitle" id="resultDiffLabel">구구단 · 1분 결과</p>
-            <div class="result-score-wrap">
-              <span id="finalScore" class="result-score">0</span>
-              <span class="result-unit">문제 정답</span>
-            </div>
-            <p id="resultMessage" class="result-message">수고하셨습니다!</p>
-          </div>
-
-          <div class="summary-grid">
-            <div class="summary-item">
-              <span class="summary-label">정확도</span>
-              <strong id="finalAccuracy">0%</strong>
-            </div>
-            <div class="summary-item">
-              <span class="summary-label">문제당 평균</span>
-              <strong id="finalAvgTime">-</strong>
-            </div>
-            <div class="summary-item">
-              <span class="summary-label">최대 콤보</span>
-              <strong id="finalMaxStreak">0</strong>
-            </div>
-            <div class="summary-item">
-              <span class="summary-label">최고 기록</span>
-              <strong id="finalBestScore">0문제</strong>
-            </div>
-          </div>
-
-          <div class="history-section">
-            <div class="history-header">
-              <h3>풀이 기록 (<span id="historyCount">0</span>)</h3>
-              <div class="filter-tabs" role="tablist">
-                <button type="button" class="filter-tab active" data-filter="all">전체</button>
-                <button type="button" class="filter-tab" data-filter="missed">오답/패스</button>
-              </div>
-            </div>
-            <ul id="historyList" class="history-list"></ul>
-          </div>
-
-          <div class="result-actions">
-            <button id="retryBtn" class="primary-btn" type="button">
-              <span>▶ 다시 도전</span>
-              <kbd>Enter</kbd>
-            </button>
-            <button id="changeDiffBtn" class="secondary-btn" type="button">난이도 변경</button>
-          </div>
+        <div class="feature-guide-grid">
+          <article class="guide-card">
+            <span class="guide-num">01</span>
+            <h3>시각적 임팩트 &amp; 4대 지표</h3>
+            <p>채도·명도·색조·밀도 실측 픽셀 데이터와 알고리즘 추정 임팩트 점수를 명확히 구분하여 진단합니다.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-num">02</span>
+            <h3>DTM 영역 특성 컬러맵</h3>
+            <p>원본 구조를 유지한 채 채도·명도·색조·밀도 중심 영역을 4색 컬러맵과 합계 100% 누적 비율 바로 시각화합니다.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-num">03</span>
+            <h3>시선 집중도 &amp; 히트맵</h3>
+            <p>명도·색상·채도 대비, 에지 밀도, 주변 영역 차이를 종합해 시선이 모이는 포컬 포인트를 히트맵으로 비교합니다.</p>
+          </article>
         </div>
       </section>
     </main>
+
+    <!-- SCREEN 2: Analysis Workspace View (Shown after image upload) -->
+    <main class="workspace-screen" id="workspaceScreen" hidden>
+      <!-- Top Row: Image Preview + Readiness / Overall Impact Score -->
+      <section class="top-grid">
+        <!-- Left: Image Preview Card -->
+        <div class="panel preview-panel" id="workspaceDropTarget">
+          <div class="panel-header">
+            <div>
+              <h2>업로드 이미지 미리보기</h2>
+              <p class="panel-sub" id="previewResolution">해상도 정보 불러오는 중...</p>
+            </div>
+            <div class="panel-tools">
+              <button type="button" class="btn btn-xs btn-secondary" id="toggleCheckerBtn" title="투명 배경 격자 전환">투명 격자</button>
+            </div>
+          </div>
+          <div class="preview-stage checker-bg" id="previewStage">
+            <img id="previewImage" alt="업로드된 일러스트 미리보기" />
+            <div class="drop-overlay-hint" id="workspaceDropHint">새 이미지를 놓아 교체하기</div>
+          </div>
+          <div class="preview-footer">
+            <div class="meta-grid">
+              <div class="meta-item">
+                <span class="meta-label">파일명</span>
+                <span class="meta-value" id="metaName">-</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">크기 / 비율</span>
+                <span class="meta-value" id="metaSize">-</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">파일 형식 / 용량</span>
+                <span class="meta-value" id="metaType">-</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">분석 샘플 픽셀</span>
+                <span class="meta-value" id="metaAnalysisDim">-</span>
+              </div>
+            </div>
+            <div class="preview-action-row">
+              <button type="button" class="btn btn-primary btn-lg" id="mainAnalyzeBtn">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                <span id="mainAnalyzeLabel">분석 시작</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="replaceImageBtn2">이미지 교체</button>
+              <button type="button" class="btn btn-danger-ghost" id="deleteImageBtn2">삭제</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Pre-Analysis Prompt OR Result Score Summary -->
+        <div class="panel summary-panel">
+          <!-- State A: Waiting to start analysis -->
+          <div class="pre-analysis-box" id="preAnalysisBox">
+            <div class="ready-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>이미지가 준비되었습니다</h3>
+            <p>
+              <strong>분석 시작</strong> 버튼을 누르면 업로드된 일러스트의 실제 픽셀 데이터를 기반으로
+              시각적 임팩트 점수, 4대 색채·밀도 분석, DTM 영역 컬러맵, 시선 집중도 히트맵을 생성합니다.
+            </p>
+            <ul class="checklist">
+              <li>RGB ↔ HSV 색공간 변환 및 채도·명도·색조 실측</li>
+              <li>Sobel 에지 및 국소 분산 기반 시각적 밀도 계산</li>
+              <li>원본 구조 유지형 4영역 DTM 맵 및 100% 비율 바 생성</li>
+              <li>5가지 대비 요소 통합 시선 집중도 히트맵 추정</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-lg" id="ctaAnalyzeBtn">분석 시작하기</button>
+          </div>
+
+          <!-- State B: Analyzing Progress -->
+          <div class="analyzing-box" id="analyzingBox" hidden>
+            <div class="spinner"></div>
+            <h3>픽셀 데이터 정밀 분석 중...</h3>
+            <p id="analyzingStepText">RGB/HSV 색공간 변환 및 통계 계산 중</p>
+          </div>
+
+          <!-- State C: 1. Overall Visual Impact & 4 Core Scores -->
+          <div class="impact-results-box" id="impactResultsBox" hidden>
+            <div class="panel-header">
+              <div>
+                <div class="title-with-badge">
+                  <h2>1. 시각적 임팩트 종합 점수</h2>
+                  <span class="metric-tag tag-estimated">알고리즘 추정</span>
+                </div>
+                <p class="panel-sub">실측 색채·대비·밀도 수치와 시선 집중 강도를 종합한 임팩트 평가</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="reanalyzeBtn">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+                다시 분석
+              </button>
+            </div>
+
+            <div class="overall-hero">
+              <div class="gauge-wrap">
+                <svg class="score-gauge" viewBox="0 0 140 140">
+                  <circle class="gauge-track" cx="70" cy="70" r="56" />
+                  <circle class="gauge-fill" id="overallGaugeArc" cx="70" cy="70" r="56" />
+                </svg>
+                <div class="gauge-center">
+                  <span class="gauge-value" id="overallScoreValue">0</span>
+                  <span class="gauge-max">/ 100</span>
+                </div>
+              </div>
+              <div class="overall-insight">
+                <div class="grade-row">
+                  <span class="grade-badge" id="overallGradeBadge">-</span>
+                  <span class="grade-title" id="overallVerdictTitle">-</span>
+                </div>
+                <p class="overall-desc" id="overallVerdictDesc">-</p>
+              </div>
+            </div>
+
+            <div class="four-scores-grid">
+              <div class="mini-score-card" data-trait="sat">
+                <div class="mini-head">
+                  <span class="mini-label">채도 점수</span>
+                  <span class="metric-tag tag-estimated">추정</span>
+                </div>
+                <div class="mini-val-row">
+                  <strong class="mini-score" id="scoreSat">0</strong><span>/100</span>
+                </div>
+                <div class="mini-bar"><span id="barSat"></span></div>
+                <div class="mini-measured">
+                  <span class="metric-tag tag-measured">실측</span>
+                  <span id="measuredSatMini">평균 0%</span>
+                </div>
+              </div>
+
+              <div class="mini-score-card" data-trait="val">
+                <div class="mini-head">
+                  <span class="mini-label">명도 점수</span>
+                  <span class="metric-tag tag-estimated">추정</span>
+                </div>
+                <div class="mini-val-row">
+                  <strong class="mini-score" id="scoreVal">0</strong><span>/100</span>
+                </div>
+                <div class="mini-bar"><span id="barVal"></span></div>
+                <div class="mini-measured">
+                  <span class="metric-tag tag-measured">실측</span>
+                  <span id="measuredValMini">대비 0%</span>
+                </div>
+              </div>
+
+              <div class="mini-score-card" data-trait="hue">
+                <div class="mini-head">
+                  <span class="mini-label">색조 점수</span>
+                  <span class="metric-tag tag-estimated">추정</span>
+                </div>
+                <div class="mini-val-row">
+                  <strong class="mini-score" id="scoreHue">0</strong><span>/100</span>
+                </div>
+                <div class="mini-bar"><span id="barHue"></span></div>
+                <div class="mini-measured">
+                  <span class="metric-tag tag-measured">실측</span>
+                  <span id="measuredHueMini">다양성 0%</span>
+                </div>
+              </div>
+
+              <div class="mini-score-card" data-trait="den">
+                <div class="mini-head">
+                  <span class="mini-label">밀도 점수</span>
+                  <span class="metric-tag tag-estimated">추정</span>
+                </div>
+                <div class="mini-val-row">
+                  <strong class="mini-score" id="scoreDen">0</strong><span>/100</span>
+                </div>
+                <div class="mini-bar"><span id="barDen"></span></div>
+                <div class="mini-measured">
+                  <span class="metric-tag tag-measured">실측</span>
+                  <span id="measuredDenMini">에지 0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analysis Results Container (Revealed after running analysis) -->
+      <div class="analysis-sections" id="analysisSections" hidden>
+        <!-- SECTION 2: Saturation, Value, Hue, Density Analysis -->
+        <section class="panel section-block">
+          <div class="panel-header">
+            <div>
+              <div class="title-with-badge">
+                <h2>2. 채도 · 명도 · 색조 · 시각적 밀도 상세 분석</h2>
+                <span class="metric-tag tag-measured">픽셀 실측 기반</span>
+              </div>
+              <p class="panel-sub">이미지 전체 픽셀의 HSV 색공간, 휘도 히스토그램, 대표 색상 면적비 및 Sobel 윤곽선 밀도를 직접 계산한 결과입니다.</p>
+            </div>
+          </div>
+
+          <div class="detail-grid-4">
+            <!-- Saturation Detail -->
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <h3>채도 분석 (Saturation)</h3>
+                <span class="metric-tag tag-measured">실측</span>
+              </div>
+              <div class="kv-row">
+                <div><span class="kv-label">평균 채도</span><strong class="kv-val" id="satMean">-</strong></div>
+                <div><span class="kv-label">고채도 비율 (≥55%)</span><strong class="kv-val" id="satHigh">-</strong></div>
+                <div><span class="kv-label">채도 편차</span><strong class="kv-val" id="satStd">-</strong></div>
+              </div>
+              <div class="chart-wrap">
+                <p class="chart-caption">채도 구간별 픽셀 면적 비율</p>
+                <div class="dist-bars" id="satDistBars"></div>
+              </div>
+              <p class="detail-note" id="satNote">-</p>
+            </article>
+
+            <!-- Value / Brightness Detail -->
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <h3>명도 분석 (Value / Luminance)</h3>
+                <span class="metric-tag tag-measured">실측</span>
+              </div>
+              <div class="kv-row">
+                <div><span class="kv-label">평균 휘도</span><strong class="kv-val" id="valMean">-</strong></div>
+                <div><span class="kv-label">RMS 명암 대비</span><strong class="kv-val" id="valContrast">-</strong></div>
+                <div><span class="kv-label">명암 다이내믹 레인지</span><strong class="kv-val" id="valRange">-</strong></div>
+              </div>
+              <div class="chart-wrap">
+                <p class="chart-caption">휘도 히스토그램 (암부 → 중명부 → 명부)</p>
+                <canvas id="valHistCanvas" class="mini-canvas" width="320" height="96"></canvas>
+                <div class="tone-triad" id="valTriad"></div>
+              </div>
+              <p class="detail-note" id="valNote">-</p>
+            </article>
+
+            <!-- Hue & Palette Detail -->
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <h3>색조 분석 (Hue &amp; Palette)</h3>
+                <span class="metric-tag tag-measured">실측</span>
+              </div>
+              <div class="kv-row">
+                <div><span class="kv-label">색조 엔트로피</span><strong class="kv-val" id="hueEntropy">-</strong></div>
+                <div><span class="kv-label">유채색 면적</span><strong class="kv-val" id="hueChromatic">-</strong></div>
+                <div><span class="kv-label">난색 / 한색 비중</span><strong class="kv-val" id="hueTemp">-</strong></div>
+              </div>
+              <div class="chart-wrap">
+                <p class="chart-caption">색조 스펙트럼 분포 &amp; 주요 색상 면적 비율</p>
+                <canvas id="hueSpectrumCanvas" class="mini-canvas" width="320" height="58"></canvas>
+                <div class="palette-swatches" id="paletteSwatches"></div>
+              </div>
+              <p class="detail-note" id="hueNote">-</p>
+            </article>
+
+            <!-- Visual Density Detail -->
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <h3>시각적 밀도 분석 (Visual Density)</h3>
+                <span class="metric-tag tag-measured">실측</span>
+              </div>
+              <div class="kv-row">
+                <div><span class="kv-label">에지/윤곽선 비율</span><strong class="kv-val" id="denEdgeRatio">-</strong></div>
+                <div><span class="kv-label">평균 기울기 강도</span><strong class="kv-val" id="denGradient">-</strong></div>
+                <div><span class="kv-label">여백(저밀도) 비율</span><strong class="kv-val" id="denWhitespace">-</strong></div>
+              </div>
+              <div class="chart-wrap">
+                <p class="chart-caption">3×3 화면 구역별 시각적 밀도 분포</p>
+                <div class="density-grid-3x3" id="densityGrid3x3"></div>
+              </div>
+              <p class="detail-note" id="denNote">-</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 3: DTM (Dominant Trait Map) Dedicated Panel -->
+        <section class="panel section-block dtm-panel">
+          <div class="panel-header">
+            <div>
+              <div class="title-with-badge">
+                <h2>3. DTM (Dominant Trait Map) 영역 특성 분석</h2>
+                <span class="metric-tag tag-measured">위치별 픽셀 특성 실측</span>
+                <span class="metric-tag tag-estimated">우세 특성 판별 알고리즘</span>
+              </div>
+              <p class="panel-sub">
+                원본 일러스트의 형태·음영 구조를 유지하면서 각 위치가 채도·명도·색조·밀도 중 어떤 시각적 특성에 의해 주도되는지 시각화한 전용 컬러맵입니다.
+              </p>
+            </div>
+            <div class="panel-tools">
+              <button type="button" class="btn btn-secondary btn-sm" id="downloadDtmBtn">DTM 이미지 저장</button>
+            </div>
+          </div>
+
+          <div class="dtm-layout">
+            <!-- Left: DTM Image Canvas + Legend Directly Below -->
+            <div class="dtm-visual-col">
+              <div class="dtm-toolbar">
+                <div class="segmented-control" role="group" aria-label="DTM 보기 모드">
+                  <button type="button" class="seg-btn active" data-dtm-mode="map">DTM 컬러맵</button>
+                  <button type="button" class="seg-btn" data-dtm-mode="split">원본과 나란히</button>
+                </div>
+                <label class="slider-control">
+                  <span>원본 구조 투영</span>
+                  <input type="range" id="dtmStructureSlider" min="0" max="100" value="72" />
+                  <strong id="dtmStructureVal">72%</strong>
+                </label>
+              </div>
+
+              <div class="dtm-canvas-stage" id="dtmStage">
+                <div class="dtm-side-original" id="dtmSideOriginal" hidden>
+                  <span class="stage-chip">원본</span>
+                  <img id="dtmOriginalRef" alt="원본 참조" />
+                </div>
+                <div class="dtm-canvas-wrap">
+                  <span class="stage-chip">DTM 영역 맵</span>
+                  <canvas id="dtmCanvas"></canvas>
+                </div>
+              </div>
+
+              <!-- Required Color Legend Directly Below DTM Image -->
+              <div class="dtm-legend" aria-label="DTM 색상 범례">
+                <div class="dtm-legend-item">
+                  <span class="legend-swatch swatch-sat"></span>
+                  <div class="legend-text">
+                    <strong>채도 중심 영역</strong>
+                    <span>선명한 채도와 색채 강도가 두드러지는 구간</span>
+                  </div>
+                </div>
+                <div class="dtm-legend-item">
+                  <span class="legend-swatch swatch-val"></span>
+                  <div class="legend-text">
+                    <strong>명도 중심 영역</strong>
+                    <span>강한 명암 대비·하이라이트·깊은 음영 구간</span>
+                  </div>
+                </div>
+                <div class="dtm-legend-item">
+                  <span class="legend-swatch swatch-hue"></span>
+                  <div class="legend-text">
+                    <strong>색조 중심 영역</strong>
+                    <span>고유 색상 변화와 색조 대비가 주도하는 구간</span>
+                  </div>
+                </div>
+                <div class="dtm-legend-item">
+                  <span class="legend-swatch swatch-den"></span>
+                  <div class="legend-text">
+                    <strong>밀도 중심 영역</strong>
+                    <span>선화·윤곽선·텍스처 디테일이 밀집된 구간</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: DTM Stacked Percentage Bar + Breakdown -->
+            <div class="dtm-stats-col">
+              <div class="dtm-ratio-card">
+                <div class="detail-card-head">
+                  <h3>DTM 영역별 비율 분석</h3>
+                  <span class="metric-tag tag-measured">합계 100.0%</span>
+                </div>
+                <p class="panel-sub">화면 내 가시 픽셀을 4가지 우세 시각 특성 영역으로 분할한 실제 면적 비율입니다.</p>
+
+                <!-- Required Stacked Percentage Bar -->
+                <div class="stacked-bar-wrap">
+                  <div class="stacked-bar" id="dtmStackedBar" role="img" aria-label="DTM 영역 비율 누적 바"></div>
+                </div>
+                <div class="stacked-readout" id="dtmInlineSummary">-</div>
+
+                <div class="dtm-breakdown-list" id="dtmBreakdownList"></div>
+              </div>
+
+              <div class="dtm-insight-card">
+                <h4>DTM 공간 구조 해석</h4>
+                <p id="dtmSpatialInsight">-</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4 & 5: Visual Attention Analysis & Heatmap (Separate from DTM) -->
+        <section class="panel section-block saliency-panel">
+          <div class="panel-header">
+            <div>
+              <div class="title-with-badge">
+                <h2>4·5. 시각적 집중도 분석 및 시선 집중도 히트맵</h2>
+                <span class="metric-tag tag-estimated">다중 대비 시선 추정</span>
+                <span class="metric-tag tag-measured">구역별 비중 실측</span>
+              </div>
+              <p class="panel-sub">
+                명도 대비, 색상 대비, 채도 대비, 에지 밀도, 주변 영역과의 시각적 차이를 결합해 시선이 집중될 가능성이 높은 영역을 추정합니다. (DTM과 별도 알고리즘)
+              </p>
+            </div>
+            <div class="panel-tools">
+              <button type="button" class="btn btn-secondary btn-sm" id="downloadHeatmapBtn">히트맵 저장</button>
+            </div>
+          </div>
+
+          <div class="saliency-layout">
+            <!-- Left: Interactive Heatmap Comparison Viewer -->
+            <div class="heatmap-viewer-col">
+              <div class="heatmap-toolbar">
+                <div class="segmented-control" role="group" aria-label="히트맵 비교 방식">
+                  <button type="button" class="seg-btn active" data-hm-mode="overlay">오버레이</button>
+                  <button type="button" class="seg-btn" data-hm-mode="split">슬라이더 비교</button>
+                  <button type="button" class="seg-btn" data-hm-mode="side">나란히 비교</button>
+                  <button type="button" class="seg-btn" data-hm-mode="only">히트맵 단독</button>
+                </div>
+                <div class="heatmap-sliders">
+                  <label class="slider-control">
+                    <span>히트맵 강도</span>
+                    <input type="range" id="heatmapOpacitySlider" min="15" max="100" value="80" />
+                    <strong id="heatmapOpacityVal">80%</strong>
+                  </label>
+                  <label class="checkbox-control">
+                    <input type="checkbox" id="showPeaksToggle" checked />
+                    <span>주요 시선점(#1~#3) 표시</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Comparison Stage -->
+              <div class="heatmap-stage" id="heatmapStage">
+                <!-- Overlay / Split / Only container -->
+                <div class="hm-compare-box" id="hmCompareBox">
+                  <img id="hmBaseImage" class="hm-base-img" alt="원본 일러스트" />
+                  <div class="hm-clip-layer" id="hmClipLayer">
+                    <canvas id="heatmapCanvas" class="hm-canvas"></canvas>
+                  </div>
+                  <canvas id="peaksOverlayCanvas" class="hm-peaks-canvas"></canvas>
+                  <div class="split-divider" id="splitDivider" hidden>
+                    <div class="split-handle" aria-hidden="true">⇄</div>
+                  </div>
+                </div>
+
+                <!-- Side-by-Side container -->
+                <div class="hm-side-box" id="hmSideBox" hidden>
+                  <div class="hm-side-pane">
+                    <span class="stage-chip">원본 일러스트</span>
+                    <img id="hmSideOriginalImg" alt="원본 이미지" />
+                  </div>
+                  <div class="hm-side-pane">
+                    <span class="stage-chip">시선 집중도 히트맵</span>
+                    <canvas id="heatmapSideCanvas"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Heatmap Intensity Scale Bar -->
+              <div class="heatmap-scale-bar">
+                <span class="scale-low">집중도 낮음 (어둡거나 투명)</span>
+                <div class="scale-gradient"></div>
+                <span class="scale-high">집중도 높음 (밝고 강한 발광색)</span>
+              </div>
+            </div>
+
+            <!-- Right: Visual Attention Analysis Report -->
+            <div class="saliency-report-col">
+              <div class="saliency-score-card">
+                <div class="detail-card-head">
+                  <h3>시선 집중도 종합 진단</h3>
+                  <span class="metric-tag tag-estimated">알고리즘 추정</span>
+                </div>
+                <div class="sal-hero-row">
+                  <div class="sal-big-num">
+                    <strong id="saliencyScore">0</strong><span>/100</span>
+                  </div>
+                  <div class="sal-pattern-badge" id="saliencyPattern">-</div>
+                </div>
+                <p class="detail-note" id="saliencySummary">-</p>
+              </div>
+
+              <div class="saliency-factors-card">
+                <div class="detail-card-head">
+                  <h3>집중도 결정 요인 기여도</h3>
+                  <span class="metric-tag tag-measured">상위 20% 시선 영역 실측</span>
+                </div>
+                <div class="factor-bars" id="saliencyFactorBars"></div>
+              </div>
+
+              <div class="saliency-zones-card">
+                <div class="detail-card-head">
+                  <h3>주요 시선 집중 포인트 &amp; 구역 분포</h3>
+                  <span class="metric-tag tag-measured">위치 실측</span>
+                </div>
+                <div class="peaks-list" id="focalPeaksList"></div>
+                <p class="chart-caption" style="margin-top: 12px;">3×3 화면 구역별 시선 에너지 비중</p>
+                <div class="attention-grid-3x3" id="attentionGrid3x3"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="saliency-advice-card" id="saliencyAdviceCard">
+            <div class="detail-card-head">
+              <div class="title-with-badge">
+                <h3>시선 집중도 향상 개선 코멘트</h3>
+                <span class="metric-tag tag-estimated">픽셀 진단 기반 제안</span>
+              </div>
+              <span class="advice-sub">현재 작품의 대비·색채·밀도·구도 실측치에서 도출된 맞춤 보완 방향입니다.</span>
+            </div>
+            <div class="advice-list" id="saliencyAdviceList"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: Transparency — Measured Values vs Algorithmic Scores -->
+        <section class="panel section-block methodology-panel">
+          <div class="panel-header">
+            <div>
+              <h2>실측 수치와 알고리즘 추정 점수의 구분 기준</h2>
+              <p class="panel-sub">모든 결과는 업로드된 이미지의 실제 픽셀 데이터에서 도출되며, 직접 계산되는 물리량과 해석 모델 기반 추정 점수를 구분하여 표기합니다.</p>
+            </div>
+          </div>
+          <div class="method-grid">
+            <div class="method-box">
+              <div class="method-head">
+                <span class="metric-tag tag-measured">실측 계산 수치 (Direct Pixel Measurement)</span>
+              </div>
+              <ul>
+                <li><strong>평균 채도 · 고채도 비율 · 채도 편차:</strong> RGB→HSV 변환 후 전체 가시 픽셀의 채도 분포를 직접 집계</li>
+                <li><strong>평균 휘도 · RMS 명암 대비 · 히스토그램:</strong> ITU-R BT.709 휘도 공식(<code>0.2126R+0.7152G+0.0722B</code>) 기반 실측</li>
+                <li><strong>색조 스펙트럼 · 대표 색상 면적비:</strong> 유채색 픽셀의 색상각(Hue) 빈도 및 양자화 클러스터 점유율 실측</li>
+                <li><strong>에지 비율 · 평균 기울기 · 여백률:</strong> 3×3 Sobel 필터 기울기 크기 및 국소 분산 직접 계산</li>
+                <li><strong>DTM 영역별 비율(%) &amp; 3×3 구역 시선 비중:</strong> 각 픽셀 분류 카운트 및 히트맵 에너지 합산 비율</li>
+              </ul>
+            </div>
+            <div class="method-box">
+              <div class="method-head">
+                <span class="metric-tag tag-estimated">알고리즘 추정 점수 (Algorithmic Estimation)</span>
+              </div>
+              <ul>
+                <li><strong>시각적 임팩트 종합 점수 (0–100):</strong> 채도·명도·색조·밀도 점수와 시선 집중 강도의 가중 조화 평가</li>
+                <li><strong>4대 요소 점수 (채도·명도·색조·밀도):</strong> 실측 통계치를 일러스트 시각 밸런스 기준 곡선에 매핑해 산출</li>
+                <li><strong>DTM 우세 특성 판별:</strong> 국소 반경 내 4가지 시각 특성의 상대 강도를 정규화·비교하여 영역 할당</li>
+                <li><strong>시각적 집중도 및 히트맵:</strong> 다중 스케일(3/11/27px) 중심-주변(Center-Surround) 명도·색상·채도 대비, 에지 밀도, 주변 차이 통합 추정</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
   </div>
 
-  <script src="app.js"></script>
+  <script defer src="analyzer.js"></script>
+  <script defer src="app.js"></script>
 </body>
 </html>
