@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1분 곱셈 챌린지 | Pastel Pixel Edition</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="pixel-bg-decor" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges">
+            <rect x="3" y="3" width="2" height="2" fill="#ffffff" />
+            <rect x="11" y="3" width="2" height="2" fill="#ffffff" />
+            <rect x="5" y="5" width="2" height="2" fill="#ffffff" />
+            <rect x="9" y="5" width="2" height="2" fill="#ffffff" />
+            <rect x="7" y="7" width="2" height="2" fill="#fff3b8" />
+            <rect x="5" y="9" width="2" height="2" fill="#ffffff" />
+            <rect x="9" y="9" width="2" height="2" fill="#ffffff" />
+            <rect x="3" y="11" width="2" height="2" fill="#ffffff" />
+            <rect x="11" y="11" width="2" height="2" fill="#ffffff" />
+          </svg>
+        </span>
+        <div>
+          <h1>1분 곱셈 챌린지</h1>
+          <p class="subtitle">♥ 60초 동안 몇 문제를 풀 수 있을까요? ♥</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="soundToggle" class="icon-btn" type="button" aria-pressed="true" title="효과음 켜기/끄기">
+          <span class="sound-icon" id="soundIcon">♪ ON</span>
+          <span class="btn-label">효과음</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- Start / Setup Screen -->
+      <section id="startScreen" class="card screen active" aria-labelledby="setupTitle">
+        <div class="window-bar" aria-hidden="true">
+          <span class="window-title">★ STAGE SELECT ★</span>
+          <span class="window-dots">
+            <span class="dot-pixel"></span>
+            <span class="dot-pixel"></span>
+            <span class="dot-pixel"></span>
+          </span>
+        </div>
+
+        <div class="card-body">
+          <div class="card-header">
+            <h2 id="setupTitle">도전 난이도 선택</h2>
+            <p class="muted">난이도를 고르고 START 버튼을 누르세요!</p>
+          </div>
+
+          <div class="difficulty-grid" role="radiogroup" aria-label="난이도 선택">
+            <button type="button" class="diff-card selected" data-diff="easy" role="radio" aria-checked="true">
+              <span class="diff-tag">LV.1 기본</span>
+              <strong>구구단 (1자리 × 1자리)</strong>
+              <span class="diff-range">2~9 × 2~9</span>
+              <span class="diff-best">BEST: <em data-best="easy">0</em>문제</span>
+            </button>
+
+            <button type="button" class="diff-card" data-diff="medium" role="radio" aria-checked="false">
+              <span class="diff-tag">LV.2 중급</span>
+              <strong>두 자리 × 한 자리</strong>
+              <span class="diff-range">11~29 × 2~9</span>
+              <span class="diff-best">BEST: <em data-best="medium">0</em>문제</span>
+            </button>
+
+            <button type="button" class="diff-card" data-diff="hard" role="radio" aria-checked="false">
+              <span class="diff-tag">LV.3 고급</span>
+              <strong>암산 마스터</strong>
+              <span class="diff-range">12~99 × 2~19</span>
+              <span class="diff-best">BEST: <em data-best="hard">0</em>문제</span>
+            </button>
+          </div>
+
+          <div class="options-row">
+            <label class="toggle-option">
+              <input type="checkbox" id="autoSubmitToggle" checked />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-text">
+                <strong>정답 즉시 자동 채점</strong>
+                <small>정답 숫자를 입력하면 Enter 없이 바로 다음 문제로 넘어갑니다.</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="start-actions">
+            <button id="startBtn" class="primary-btn" type="button">
+              <span>▶ 1분 도전 시작</span>
+              <kbd>Enter</kbd>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Game Screen -->
+      <section id="gameScreen" class="card screen" aria-live="polite" hidden>
+        <div class="window-bar" aria-hidden="true">
+          <span class="window-title">♥ TIME ATTACK · 60s ♥</span>
+          <span class="window-dots">
+            <span class="dot-pixel"></span>
+            <span class="dot-pixel"></span>
+            <span class="dot-pixel"></span>
+          </span>
+        </div>
+
+        <div class="card-body">
+          <div class="hud">
+            <div class="hud-stat timer-stat">
+              <span class="hud-label">TIME</span>
+              <span id="timerValue" class="hud-value">60.0<small>초</small></span>
+            </div>
+
+            <div class="hud-stat score-stat">
+              <span class="hud-label">SOLVED</span>
+              <span id="scoreValue" class="hud-value">0</span>
+            </div>
+
+            <div class="hud-stat streak-stat">
+              <span class="hud-label">COMBO</span>
+              <span id="streakValue" class="hud-value">0</span>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="timerBar" class="progress-fill"></div>
+          </div>
+
+          <div class="problem-area">
+            <div class="problem-meta">
+              <span id="currentDiffLabel" class="pill">구구단</span>
+              <button id="quitBtn" class="text-btn" type="button">[X] 중단하기</button>
+            </div>
+
+            <div id="problemCard" class="problem-box">
+              <div class="equation" aria-label="곱셈 문제">
+                <span id="factorA">7</span>
+                <span class="operator">×</span>
+                <span id="factorB">8</span>
+                <span class="equals">=</span>
+              </div>
+
+              <form id="answerForm" class="answer-form" autocomplete="off">
+                <input
+                  id="answerInput"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  placeholder="?"
+                  aria-label="정답 입력"
+                  maxlength="5"
+                />
+                <div id="feedbackBadge" class="feedback-badge" aria-hidden="true"></div>
+              </form>
+            </div>
+
+            <div class="control-hints">
+              <button id="submitBtn" class="secondary-btn" type="button">확인 <kbd>Enter</kbd></button>
+              <button id="skipBtn" class="ghost-btn" type="button">패스 <kbd>Space</kbd></button>
+            </div>
+          </div>
+
+          <!-- Touch-friendly Pixel Numpad -->
+          <div class="numpad" aria-label="숫자 키패드">
+            <button type="button" class="num-key" data-key="1">1</button>
+            <button type="button" class="num-key" data-key="2">2</button>
+            <button type="button" class="num-key" data-key="3">3</button>
+            <button type="button" class="num-key" data-key="4">4</button>
+            <button type="button" class="num-key" data-key="5">5</button>
+            <button type="button" class="num-key" data-key="6">6</button>
+            <button type="button" class="num-key" data-key="7">7</button>
+            <button type="button" class="num-key" data-key="8">8</button>
+            <button type="button" class="num-key" data-key="9">9</button>
+            <button type="button" class="num-key action-key" data-action="backspace" aria-label="지우기">←</button>
+            <button type="button" class="num-key" data-key="0">0</button>
+            <button type="button" class="num-key action-key enter-key" data-action="submit">OK</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result Summary Screen -->
+      <section id="resultScreen" class="card screen" hidden>
+        <div class="window-bar" aria-hidden="true">
+          <span class="window-title">★ RESULT REPORT ★</span>
+          <span class="window-dots">
+            <span class="dot-pixel"></span>
+            <span class="dot-pixel"></span>
+            <span class="dot-pixel"></span>
+          </span>
+        </div>
+
+        <div class="card-body">
+          <div class="result-hero">
+            <div id="newRecordBadge" class="record-badge" hidden>★ NEW RECORD! ★</div>
+            <p class="result-subtitle" id="resultDiffLabel">구구단 · 1분 결과</p>
+            <div class="result-score-wrap">
+              <span id="finalScore" class="result-score">0</span>
+              <span class="result-unit">문제 정답</span>
+            </div>
+            <p id="resultMessage" class="result-message">수고하셨습니다!</p>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="summary-label">정확도</span>
+              <strong id="finalAccuracy">0%</strong>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">문제당 평균</span>
+              <strong id="finalAvgTime">-</strong>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">최대 콤보</span>
+              <strong id="finalMaxStreak">0</strong>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">최고 기록</span>
+              <strong id="finalBestScore">0문제</strong>
+            </div>
+          </div>
+
+          <div class="history-section">
+            <div class="history-header">
+              <h3>풀이 기록 (<span id="historyCount">0</span>)</h3>
+              <div class="filter-tabs" role="tablist">
+                <button type="button" class="filter-tab active" data-filter="all">전체</button>
+                <button type="button" class="filter-tab" data-filter="missed">오답/패스</button>
+              </div>
+            </div>
+            <ul id="historyList" class="history-list"></ul>
+          </div>
+
+          <div class="result-actions">
+            <button id="retryBtn" class="primary-btn" type="button">
+              <span>▶ 다시 도전</span>
+              <kbd>Enter</kbd>
+            </button>
+            <button id="changeDiffBtn" class="secondary-btn" type="button">난이도 변경</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
